@@ -1,0 +1,69 @@
+{
+  "brand": "Research Atlas",
+  "subtitle": "具身智能论文库",
+  "logo": "R",
+  "sideFooter": "EMBODIED AI　/　2026",
+  "footer": "Research Atlas · 具身智能 · 阶段性学习记录",
+  "home": "overview",
+  "navigation": [
+    {
+      "id": "overview",
+      "label": "研究总览"
+    },
+    {
+      "id": "papers",
+      "label": "论文知识库"
+    },
+    {
+      "id": "models",
+      "label": "数学模型库"
+    },
+    {
+      "id": "innovation",
+      "label": "创新方法库"
+    },
+    {
+      "id": "map",
+      "label": "技术路线图"
+    },
+    {
+      "id": "progress",
+      "label": "学习进度"
+    },
+    {
+      "id": "writing",
+      "label": "论文写作的语言技巧"
+    }
+  ],
+  "states": {
+    "done": "已讨论",
+    "pending": "待学习",
+    "reading": "学习中"
+  },
+  "cardTypes": {
+    "models": "M",
+    "innovation": "I",
+    "writing": "W"
+  },
+  "overview": {
+    "blocks": [
+      "stats",
+      "resume",
+      "areas",
+      "compare"
+    ],
+    "metrics": {
+      "papers": "论文",
+      "reading": "学习中",
+      "M": "数学模型",
+      "I": "创新方法"
+    },
+    "areasTitle": "研究方向",
+    "compareLabel": "比较论文的技术路线 →"
+  },
+  "map": {
+    "title": "空间信息怎样进入行动决策？",
+    "label": "跨论文研究设想 · 待验证",
+    "description": "把带置信度和时间戳的声源方向关联到历史视角，优先检索可能看见目标的图像。比较视觉基线与加入声音后的检索召回率、导航成功率和延迟。另设静音与干扰声条件，检验错误声源是否误导检索。"
+  }
+}

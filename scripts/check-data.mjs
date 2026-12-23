@@ -51,3 +51,44 @@ for (const [id, ref, title, source, body] of cards) {
   formulas(body);
 }
 console.log(papers.length + " papers, " + cards.length + " cards checked");
+const site = JSON.parse(read("src/data/site.json"));
+const pages = site.navigation.map((n) => n.id);
+assert.deepEqual([...pages].sort(), [
+  "innovation",
+  "map",
+  "models",
+  "overview",
+  "papers",
+  "progress",
+  "writing",
+]);
+assert(
+  pages.includes(site.home) && site.navigation.every((n) => n.label.trim()),
+);
+assert.deepEqual(Object.keys(site.states).sort(), [...status].sort());
+assert.deepEqual(Object.keys(site.cardTypes).sort(), [
+  "innovation",
+  "models",
+  "writing",
+]);
+assert.deepEqual(Object.values(site.cardTypes).sort(), ["I", "M", "W"]);
+const blocks = site.overview.blocks;
+assert(
+  blocks.length &&
+    new Set(blocks).size === blocks.length &&
+    blocks.every((x) => ["stats", "resume", "areas", "compare"].includes(x)),
+);
+assert(
+  Object.keys(site.overview.metrics).every((x) =>
+    ["papers", "reading", "I", "M", "W"].includes(x),
+  ),
+);
+assert(
+  papers.every(
+    (p) =>
+      Array.isArray(p.route) &&
+      p.route.length &&
+      p.route.every((x) => x.trim()),
+  ),
+);
+console.log("Site layout and paper routes checked");

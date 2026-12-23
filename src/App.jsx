@@ -11,17 +11,11 @@ const notes = import.meta.glob("./content/papers/*.md", {
   import: "default",
 });
 const note = (p) => notes["./content/papers/" + p.id + ".md"];
-const nav = {
-  overview: "研究总览",
-  papers: "论文知识库",
-  models: "数学模型库",
-  innovation: "创新方法库",
-  map: "技术路线图",
-  progress: "学习进度",
-  writing: "论文写作的语言技巧",
-};
-const state = { done: "已讨论", pending: "待学习", reading: "学习中" };
-const types = { models: "M", innovation: "I", writing: "W" };
+import site from "./data/site.json";
+const nav = Object.fromEntries(
+  site.navigation.map(({ id, label }) => [id, label]),
+);
+const { states: state, cardTypes: types } = site;
 const link = (p) => "#/papers/" + p.id;
 function Text({ children }) {
   return (
@@ -177,19 +171,12 @@ function Body({ page, id }) {
     return (
       <>
         <section className="panel">
-          <h2>空间信息怎样进入行动决策？</h2>
+          <h2>{site.map.title}</h2>
           <div className="knowledge-grid">
-            {papers.map((x, i) => (
+            {papers.map((x) => (
               <div className="aspect-tile" key={x.id}>
                 <a href={link(x)}>{x.name} ↗</a>
-                {(i
-                  ? ["FOA 与图像", "空间编码与语义音频", "声源定位与导航"]
-                  : [
-                      "位姿、深度与图像",
-                      "三维实例与场景图",
-                      "目标核验与技能调度",
-                    ]
-                ).map((s, j) => (
+                {x.route.map((s, j) => (
                   <p key={s}>
                     {j + 1}　{s}
                   </p>
@@ -199,54 +186,69 @@ function Body({ page, id }) {
           </div>
         </section>
         <section className="panel resume">
-          <b>跨论文研究设想 · 待验证</b>
-          <p>
-            把带置信度和时间戳的声源方向关联到历史视角，优先检索可能看见目标的图像。比较视觉基线与加入声音后的检索召回率、导航成功率和延迟。另设静音与干扰声条件，检验错误声源是否误导检索。
-          </p>
+          <b>{site.map.label}</b>
+          <p>{site.map.description}</p>
         </section>
       </>
     );
-  return (
-    <>
+  const blocks = {
+    stats: (
       <div className="stats">
-        {[
-          ["论文", papers.length],
-          ["学习中", papers.filter((p) => p.status === "reading").length],
-          ["数学模型", cards.filter((c) => c[0][0] === "M").length],
-          ["创新方法", cards.filter((c) => c[0][0] === "I").length],
-        ].map(([t, n]) => (
-          <div key={t} className="panel stat">
-            <span>{t}</span>
-            <strong>{n}</strong>
-          </div>
-        ))}
+        {Object.entries(site.overview.metrics).map(([key, label]) => {
+          const n =
+            key === "papers"
+              ? papers.length
+              : key === "reading"
+                ? papers.filter((p) => p.status === "reading").length
+                : cards.filter((c) => c[0][0] === key).length;
+          return (
+            <div key={key} className="panel stat">
+              <span>{label}</span>
+              <strong>{n}</strong>
+            </div>
+          );
+        })}
       </div>
+    ),
+    resume: current && (
       <section className="panel resume">
         <span className="eyebrow">继续精读　/　{current.id}</span>
         <h2>{current.name}</h2>
         <p>{current.checkpoint}</p>
         <a href={link(current)}>打开学习笔记 →</a>
       </section>
-      <h2>研究方向</h2>
-      <div className="aspect-grid">
-        {papers.map((x) => (
-          <a className="panel aspect-link" key={x.id} href={link(x) + "-area"}>
-            <b>{x.area}</b>
-            <p>{x.question}</p>
-            <div className="aspect-cta">
-              {x.id} · {x.name}
-              <span>→</span>
-            </div>
-          </a>
-        ))}
-      </div>
-      <a href="#/map">比较两篇论文的技术路线 →</a>
-    </>
-  );
+    ),
+    areas: (
+      <>
+        <h2>{site.overview.areasTitle}</h2>
+        <div className="aspect-grid">
+          {papers.map((x) => (
+            <a
+              className="panel aspect-link"
+              key={x.id}
+              href={link(x) + "-area"}
+            >
+              <b>{x.area}</b>
+              <p>{x.question}</p>
+              <div className="aspect-cta">
+                {x.id} · {x.name}
+                <span>→</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </>
+    ),
+    compare: <a href="#/map">{site.overview.compareLabel}</a>,
+  };
+  return site.overview.blocks.map((k) => (
+    <React.Fragment key={k}>{blocks[k]}</React.Fragment>
+  ));
 }
 export default function App() {
   const [hash, set] = useState(location.hash);
   useEffect(() => {
+    document.title = site.brand + " · " + site.subtitle;
     function change() {
       set(location.hash);
       window.scrollTo(0, 0);
@@ -255,15 +257,15 @@ export default function App() {
     return () => window.removeEventListener("hashchange", change);
   }, []);
   const [, r, id] = hash.split("/"),
-    page = Object.hasOwn(nav, r) ? r : "overview";
+    page = Object.hasOwn(nav, r) ? r : site.home;
   return (
     <div className="layout">
       <aside className="sidebar">
         <div className="brand">
-          <div className="logo">R</div>
+          <div className="logo">{site.logo}</div>
           <div>
-            <b>Research Atlas</b>
-            <small>具身智能论文库</small>
+            <b>{site.brand}</b>
+            <small>{site.subtitle}</small>
           </div>
         </div>
         <nav>
@@ -274,15 +276,17 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <div className="side-footer">EMBODIED AI　/　2026</div>
+        <div className="side-footer">{site.sideFooter}</div>
       </aside>
       <main>
         <header>
-          <div className="eyebrow">RESEARCH ATLAS　/　{page.toUpperCase()}</div>
+          <div className="eyebrow">
+            {site.brand.toUpperCase()}　/　{page.toUpperCase()}
+          </div>
           <h1>{nav[page]}</h1>
         </header>
         <Body key={hash} page={page} id={id} />
-        <footer>Research Atlas · 具身智能 · 阶段性学习记录</footer>
+        <footer>{site.footer}</footer>
       </main>
     </div>
   );

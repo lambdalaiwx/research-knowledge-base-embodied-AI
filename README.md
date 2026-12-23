@@ -27,3 +27,11 @@ npm run dev
 - `src/data/cards.json` 按编号、关联论文、标题、证据来源、内容组织。M 为数学模型，I 为创新方法，W 为写作。保持卡片编号稳定。
 - 每次更新同步核对笔记、关联卡片、章节状态与下一步，运行检查和构建。提交后回读远端并记录提交链接。
 - 只存公开论文的归纳、公开来源与教学材料。请勿上传原始 PDF、私人对话、密钥或未公开研究资料。
+
+## 网页布局与自动发布
+
+[打开具身智能论文库](https://lambdalaiwx.github.io/research-knowledge-base-embodied-AI/) · [部署记录](https://github.com/lambdalaiwx/research-knowledge-base-embodied-AI/actions/workflows/deploy.yml)
+
+- [site.json](src/data/site.json) 控制品牌、导航、默认页面、状态名称、首页区块、统计指标及路线图说明。调整 navigation 的排列或 label 即可改变栏目顺序或显示名，id 保留原值以维持链接。
+- overview.blocks 按顺序展示统计、继续精读、研究方向和路线图入口，可重排或省略。每篇论文的技术路线来自 [papers.json](src/data/papers.json) 的 route 数组，按论文独立维护。
+- 在 Settings → Pages 选择 GitHub Actions 作为发布源。推送 main 后会自动安装锁定依赖、验证数据、构建并部署 dist。也可在 Actions 中手动触发 Deploy Embodied AI Atlas。校验失败时不会发布新版本。
