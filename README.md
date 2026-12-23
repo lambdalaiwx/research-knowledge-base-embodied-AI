@@ -1,6 +1,6 @@
 # research-knowledge-base-embodied-AI
 
-Research Atlas · 具身智能论文库。按论文编号保存精读笔记、基础推导、教学代码、少量工程拓展和下一次阅读位置。页面沿用雷达版 Research Atlas 的侧栏、卡片和七个栏目。论文编号在本库内独立使用。
+Research Atlas · 具身智能论文库。按论文编号保存精读笔记、基础推导、教学代码、少量工程拓展和下一次阅读位置。页面沿用雷达版 Research Atlas 的侧栏、卡片和原有栏目及新增前置知识库。论文编号在本库内独立使用。
 
 | 论文笔记 | 方向 | 阅读位置 |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ npm run dev
 
 ## 阅读与归档
 
-- 研究总览、论文知识库、数学模型库、创新方法库、技术路线图、学习进度和论文写作均通过侧栏访问。论文详情可跳转到模型与方法卡片。
+- 研究总览、论文知识库、前置知识库、数学模型库、创新方法库、技术路线图、学习进度和论文写作均通过侧栏访问。论文详情可跳转到模型与方法卡片。
 - `src/data/papers.json` 存书目、分类、每节进度和断点。done 表示已讨论，reading 表示学习中，pending 表示尚未学习。预览不计入精读。
 - `src/content/papers/Pxxx.md` 先记录研究问题、方法和依据。论文公式标出节号与编号，教学推导解释变量、单位和数值。示例代码与官方实现分开。基础知识只补到能理解当前方法，拓展简短，研究设想标记为待验证。
 - `src/data/cards.json` 按编号、关联论文、标题、证据来源、内容组织。M 为数学模型，I 为创新方法，W 为写作。保持卡片编号稳定。
@@ -35,3 +35,9 @@ npm run dev
 - [site.json](src/data/site.json) 控制品牌、导航、默认页面、状态名称、首页区块、统计指标及路线图说明。调整 navigation 的排列或 label 即可改变栏目顺序或显示名，id 保留原值以维持链接。
 - overview.blocks 按顺序展示统计、继续精读、研究方向和路线图入口，可重排或省略。每篇论文的技术路线来自 [papers.json](src/data/papers.json) 的 route 数组，按论文独立维护。
 - 在 Settings → Pages 选择 GitHub Actions 作为发布源。推送 main 后会自动安装锁定依赖、验证数据、构建并部署 dist。也可在 Actions 中手动触发 Deploy Embodied AI Atlas。校验失败时不会发布新版本。
+
+## 前置知识库
+
+[浏览知识点](https://lambdalaiwx.github.io/research-knowledge-base-embodied-AI/#/foundations) · [编辑知识数据](src/data/foundations.json)
+
+按需补充论文省略的推导、先修概念与工程拓展。每条 K 编号记录一个问题、解释和教学例子。papers 将论文编号映射到应用章节，requires 只填写直接依赖的知识点编号。多个章节可以复用同一条目。列表按拓扑顺序排列，详情递归展示去重后的先修路径。工程拓展可选读，补充材料不计为论文精读进度。提交时校验关联、依赖环、缺失条目和数学公式。

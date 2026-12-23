@@ -1,3 +1,4 @@
+import Foundations, { FoundationLink } from "./Foundations.jsx";
 import React, { useState, useEffect } from "react";
 import Markdown from "react-markdown";
 import math from "remark-math";
@@ -84,6 +85,7 @@ function Library({ area }) {
   );
 }
 function Body({ page, id }) {
+  if (page === "foundations") return <Foundations id={id} Text={Text} />;
   const p = papers.find((x) => x.id === id),
     current = papers.find((x) => x.status === "reading") || papers[0];
   if (page === "papers" && p)
@@ -97,6 +99,7 @@ function Body({ page, id }) {
           <p>{p.title}</p>
           <small>{p.by}</small>
           <p className="checkpoint">{p.checkpoint}</p>
+          <FoundationLink paper={p.id} />
           <div className="tags">
             {cards
               .filter((c) => c[1] === id)
@@ -192,6 +195,11 @@ function Body({ page, id }) {
       </>
     );
   const blocks = {
+    foundations: (
+      <section className="panel">
+        <FoundationLink />
+      </section>
+    ),
     stats: (
       <div className="stats">
         {Object.entries(site.overview.metrics).map(([key, label]) => {

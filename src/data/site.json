@@ -15,6 +15,10 @@
       "label": "论文知识库"
     },
     {
+      "id": "foundations",
+      "label": "前置知识库"
+    },
+    {
       "id": "models",
       "label": "数学模型库"
     },
@@ -49,6 +53,7 @@
     "blocks": [
       "stats",
       "resume",
+      "foundations",
       "areas",
       "compare"
     ],

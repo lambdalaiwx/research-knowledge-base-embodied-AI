@@ -54,6 +54,7 @@ console.log(papers.length + " papers, " + cards.length + " cards checked");
 const site = JSON.parse(read("src/data/site.json"));
 const pages = site.navigation.map((n) => n.id);
 assert.deepEqual([...pages].sort(), [
+  "foundations",
   "innovation",
   "map",
   "models",
@@ -76,7 +77,9 @@ const blocks = site.overview.blocks;
 assert(
   blocks.length &&
     new Set(blocks).size === blocks.length &&
-    blocks.every((x) => ["stats", "resume", "areas", "compare"].includes(x)),
+    blocks.every((x) =>
+      ["stats", "resume", "areas", "compare", "foundations"].includes(x),
+    ),
 );
 assert(
   Object.keys(site.overview.metrics).every((x) =>
@@ -92,3 +95,33 @@ assert(
   ),
 );
 console.log("Site layout and paper routes checked");
+import { ordered } from "../src/foundations.js";
+const foundations = JSON.parse(read("src/data/foundations.json"));
+for (const k of foundations) {
+  register(k.id, /^K\d{3}$/);
+  assert(k.title && k.question && k.body && k.example && k.topic);
+  assert(["基础知识", "工程拓展"].includes(k.kind));
+  assert(
+    Object.keys(k.papers).length &&
+      Object.entries(k.papers).every(
+        ([key, section]) =>
+          papers.some((p) => p.id === key) && section.startsWith("§"),
+      ),
+  );
+  assert(
+    Array.isArray(k.requires) && new Set(k.requires).size === k.requires.length,
+  );
+  formulas(k.body);
+  formulas(k.example);
+}
+assert.equal(ordered(foundations).length, foundations.length);
+assert.throws(
+  () =>
+    ordered([
+      { id: "a", requires: ["b"] },
+      { id: "b", requires: ["a"] },
+    ]),
+  /循环依赖/,
+);
+assert.throws(() => ordered([{ id: "a", requires: ["b"] }]), /前置知识缺失/);
+console.log(foundations.length + " prerequisite notes checked");
