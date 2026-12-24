@@ -4,8 +4,9 @@ Research Atlas · 具身智能论文库。按论文编号保存精读笔记、�
 
 | 论文笔记 | 方向 | 阅读位置 |
 | --- | --- | --- |
-| [P001 · HoloAgent-0](src/content/papers/P001.md) | 空间记忆与任务执行 | §4.3 可见性矩阵练习，随后读 §4.4 |
+| [P001 · HoloAgent-0](src/content/papers/P001.md) | 空间记忆与任务执行 | §4.4 时间记忆，待状态更新练习 |
 | [P002 · OmniEcho](src/content/papers/P002.md) | 视听感知与导航 | 已建档，待从摘要开始精读 |
+| [P003 · MimicNow](src/content/papers/P003.md) | 世界模型与全身运动控制 | 已建档，原文待精读 |
 
 ## 本地运行
 

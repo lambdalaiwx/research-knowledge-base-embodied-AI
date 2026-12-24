@@ -14,7 +14,7 @@
     ],
     "question": "机器人怎样把过去看到的物体变成可核验的行动目标？",
     "status": "reading",
-    "checkpoint": "§4.3 可见性矩阵练习，随后进入 §4.4 时间记忆",
+    "checkpoint": "§4.4 时间记忆：目标状态、执行轨迹与经验摘要；待完成状态更新练习",
     "steps": [
       [
         "框架、接口与导航 · §1–3.3 选读",
@@ -30,10 +30,14 @@
       ],
       [
         "场景图检索 · §4.3",
+        "done"
+      ],
+      [
+        "时间记忆 · §4.4",
         "reading"
       ],
       [
-        "时间记忆、动态更新与实验 · §4.4 起",
+        "动态记忆更新与实验 · §4.5 起",
         "pending"
       ]
     ],
@@ -81,6 +85,42 @@
       "FOA 与图像",
       "空间编码与语义音频",
       "声源定位与导航"
+    ]
+  },
+  {
+    "id": "P003",
+    "name": "MimicNow",
+    "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
+    "by": "Yen-Jen Wang 等 · 2026-12-23 发布",
+    "url": "https://mimicnow.github.io/mimicnow-paper.pdf",
+    "area": "世界模型与全身运动控制",
+    "tags": [
+      "World Model",
+      "Curriculum Learning",
+      "Motion Tracking",
+      "Unitree G1"
+    ],
+    "question": "如何利用世界模型选择训练轨迹，降低大规模运动追踪的训练成本？",
+    "status": "pending",
+    "checkpoint": "已核验官方代码仓库。论文 PDF 链接已记录，待取得原文后精读。",
+    "steps": [
+      [
+        "论文原文与问题定义",
+        "pending"
+      ],
+      [
+        "世界模型与课程学习",
+        "pending"
+      ],
+      [
+        "训练、评估与消融实验",
+        "pending"
+      ]
+    ],
+    "route": [
+      "运动参考轨迹",
+      "世界模型与训练课程",
+      "全身运动追踪策略"
     ]
   }
 ]
